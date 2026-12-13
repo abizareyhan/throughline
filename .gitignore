@@ -1,0 +1,23 @@
+.DS_Store
+.env
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+
+# Uploaded user media
+/uploads/
+
+# Sample-world image cache (npm run db:seed)
+/scripts/samples/.cache/
+
+# Ephemeral scratchpad scripts
+/scripts/scratch/
+/scripts/temp/
+
+# Competitor research notes — kept locally, never shipped.
+private/
+
+# Wrangler local state
+/.wrangler/

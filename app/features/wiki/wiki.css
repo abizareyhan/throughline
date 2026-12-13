@@ -1,0 +1,301 @@
+/* Themed wiki surface (public site + in-app preview). Colours come from --wk-* vars (theme.ts). */
+
+.wk-root {
+  background: var(--wk-bg);
+  color: var(--wk-text);
+  font-family: var(--wk-font-body);
+  container-type: inline-size;
+}
+.wk-heading {
+  font-family: var(--wk-font-heading);
+}
+.wk-muted {
+  color: var(--wk-muted);
+}
+.wk-accent {
+  color: var(--wk-accent);
+}
+.wk-surface {
+  background: var(--wk-surface);
+}
+.wk-surface-2 {
+  background: var(--wk-surface-2);
+}
+.wk-border {
+  border-color: var(--wk-border);
+}
+.wk-divide > * + * {
+  border-top: 1px solid var(--wk-border);
+}
+.wk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--wk-border);
+  background: var(--wk-surface);
+  color: var(--wk-text);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  transition: background 0.15s;
+}
+.wk-btn:hover {
+  background: var(--wk-surface-2);
+}
+.wk-input {
+  width: 100%;
+  border: 1px solid var(--wk-border);
+  background: var(--wk-surface);
+  color: var(--wk-text);
+  border-radius: 999px;
+  padding: 0.55rem 1rem 0.55rem 2.2rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+.wk-input:focus {
+  border-color: var(--wk-accent);
+}
+.wk-input::placeholder {
+  color: var(--wk-muted);
+}
+.wk-link:hover {
+  color: var(--wk-accent);
+}
+
+/* Traditional layout: cream-paper look (works with any palette) */
+.wk-paper {
+  background-image:
+    radial-gradient(120% 80% at 10% 0%, color-mix(in oklab, white 18%, transparent), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, color-mix(in oklab, #7a5b2e 10%, transparent), transparent 70%);
+}
+.wk-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--wk-border) 15%, var(--wk-border) 85%, transparent);
+}
+
+/* ─── Prose ───────────────────────────────────────────────────────────── */
+
+.wk-prose {
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.wk-prose > * + * {
+  margin-top: 0.75em;
+}
+.wk-prose h3,
+.wk-prose h4,
+.wk-prose h5 {
+  font-family: var(--wk-font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.4em;
+}
+.wk-prose h3 {
+  font-size: 1.35em;
+}
+.wk-prose h4 {
+  font-size: 1.15em;
+}
+.wk-prose h5 {
+  font-size: 1em;
+}
+.wk-prose ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.wk-prose ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.wk-prose li > p {
+  margin: 0;
+}
+.wk-prose blockquote {
+  border-left: 3px solid var(--wk-accent);
+  padding-left: 1em;
+  color: var(--wk-muted);
+  font-style: italic;
+}
+.wk-prose a {
+  color: var(--wk-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wk-prose code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.85em;
+  background: var(--wk-surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.wk-prose pre {
+  background: var(--wk-surface-2);
+  padding: 0.8em 1em;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.wk-prose pre code {
+  background: none;
+  padding: 0;
+}
+.wk-prose hr {
+  border: none;
+  border-top: 1px solid var(--wk-border);
+  margin: 0.6em 0;
+}
+.wk-prose hr + * {
+  margin-top: 0.35em;
+}
+.wk-prose hr + h1,
+.wk-prose hr + h2,
+.wk-prose hr + h3 {
+  margin-top: 0.35em;
+}
+.wk-prose hr + p:empty,
+.wk-prose hr + p:has(> br:only-child) {
+  margin: 0;
+  height: 0;
+  min-height: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+.wk-prose img {
+  border-radius: 10px;
+  max-width: 100%;
+}
+.wk-prose mark {
+  background: color-mix(in oklab, #facc15 38%, transparent);
+  color: inherit;
+  border-radius: 2px;
+}
+.wk-quote blockquote {
+  font-size: 1.1em;
+}
+.wk-quote figcaption {
+  margin-top: 0.35em;
+  padding-left: 1.2em;
+  font-size: 0.85em;
+  color: var(--wk-muted);
+}
+.wk-table {
+  overflow-x: auto;
+}
+.wk-table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+}
+.wk-table th,
+.wk-table td {
+  border: 1px solid var(--wk-border);
+  padding: 0.4em 0.65em;
+  vertical-align: top;
+  text-align: left;
+}
+.wk-table th {
+  background: var(--wk-surface-2);
+  font-weight: 600;
+}
+.wk-table td > p,
+.wk-table th > p {
+  margin: 0;
+}
+.wk-media {
+  margin: 1em 0;
+}
+.wk-media img {
+  width: 100%;
+  border-radius: 12px;
+}
+.wk-media-half {
+  max-width: 50%;
+}
+.wk-media figcaption {
+  margin-top: 0.4em;
+  font-size: 0.82em;
+  color: var(--wk-muted);
+  text-align: center;
+}
+a.wk-mention,
+.wk-prose a.wk-mention {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--wk-accent) 75%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  background: color-mix(in oklab, var(--wk-accent) 12%, transparent);
+  border-radius: 3px;
+  padding: 0 0.12em;
+}
+a.wk-mention:hover {
+  background: color-mix(in oklab, var(--wk-accent) 24%, transparent);
+}
+.wk-spoiler {
+  background: var(--wk-text);
+  color: transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  user-select: none;
+}
+.wk-spoiler * {
+  color: transparent !important;
+}
+.wk-spoiler.revealed {
+  background: color-mix(in oklab, #f59e0b 22%, transparent);
+  color: inherit;
+  user-select: auto;
+}
+.wk-spoiler.revealed * {
+  color: inherit !important;
+}
+.wk-spoiler:focus-visible {
+  outline: 2px solid var(--wk-accent);
+  outline-offset: 2px;
+}
+.wk-tool {
+  border: 1px solid var(--wk-border);
+  background: var(--wk-surface);
+  border-radius: 12px;
+  padding: 0.8em 1em;
+}
+.wk-tool-name {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+  margin-bottom: 0.4em;
+}
+.wk-tool dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2em 1em;
+  font-size: 0.9em;
+}
+.wk-tool dt {
+  color: var(--wk-muted);
+}
+.wk-embed {
+  margin: 1em 0;
+}
+
+.wk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--wk-border) transparent;
+}
+
+@keyframes wk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.wk-fade {
+  animation: wk-fade 0.5s ease;
+}

@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: throughline-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: throughline
+      POSTGRES_PASSWORD: throughline
+      POSTGRES_DB: throughline
+    ports:
+      - "5433:5432"
+    volumes:
+      - throughline-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U throughline -d throughline"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Uploaded files (images, audio, maps…), S3-compatible. The app on your machine uses localhost:9000; an app
+  # container on this network uses http://storage:9000. Web console: http://localhost:9001.
+  storage:
+    image: rustfs/rustfs:1.0.0
+    container_name: throughline-storage
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: throughline
+      RUSTFS_SECRET_KEY: throughline-secret
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - throughline-media:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9000/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  throughline-pgdata:
+  throughline-media:

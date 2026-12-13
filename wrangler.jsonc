@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "throughline",
+	"main": "./workers/app.ts",
+	"compatibility_date": "2025-04-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"workers_dev": false,
+	"vars": {
+		"NODE_ENV": "production"
+	},
+	"r2_buckets": [
+		{
+			"binding": "BUCKET",
+			"bucket_name": "throughline-media"
+		},
+		{
+			"bucket_name": "throughline-media",
+			"binding": "throughline_media"
+		}
+	]
+}

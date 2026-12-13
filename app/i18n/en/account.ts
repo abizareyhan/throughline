@@ -1,0 +1,31 @@
+// Namespace "account": /account settings.
+const en = {
+  "account.metaTitle": "Account · Throughline",
+  "account.title": "Account settings",
+  "account.profile": "Profile & preferences",
+  "account.useCase": "I mostly use Throughline for",
+  "account.useCase.writer": "Writing",
+  "account.useCase.gm": "Tabletop campaigns",
+  "account.useCase.gamedev": "Game design",
+  "account.useCase.hobby": "Worldbuilding for fun",
+  "account.dyslexic": "Dyslexia-friendly font everywhere",
+  "account.dyslexicHint": "Overrides every world theme with OpenDyslexic / Lexend.",
+  "account.password": "Password",
+  "account.currentPassword": "Current password",
+  "account.newPassword": "New password",
+  "account.update": "Update",
+  "account.usage": "Usage",
+  "account.usageText": { one: "You own {count} world using {mb} MB of uploads. This server is self-hosted, so there are no plans or limits.", other: "You own {count} worlds using {mb} MB of uploads. This server is self-hosted, so there are no plans or limits." },
+  "account.instanceSettings": "Instance settings",
+  "account.danger": "Danger zone",
+  "account.deleteLabel": "Type your username to delete your account and every world you own",
+  "account.delete": "Delete account",
+  "account.err.profile": "Check your username and email.",
+  "account.err.taken": "That username or email is already in use.",
+  "account.err.currentPassword": "Current password is wrong.",
+  "account.err.passwordLength": "Use at least 8 characters.",
+  "account.err.confirm": "Type your username to confirm.",
+  "account.err.unknown": "Unknown action",
+};
+
+export default en;

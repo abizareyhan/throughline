@@ -1,0 +1,390 @@
+/* ─── Manuscript: book covers ─────────────────────────────────────────────── */
+
+.qc-book {
+  perspective: 900px;
+}
+.qc-board {
+  background: var(--qc-color);
+  border-radius: 3px 8px 8px 3px;
+  box-shadow:
+    0 18px 30px -12px rgba(0, 0, 0, 0.7),
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-origin: left center;
+}
+.qc-hardcover .qc-board {
+  border-radius: 2px 7px 7px 2px;
+  box-shadow:
+    6px 0 0 -2px #eee8da,
+    7px 1px 0 -2px rgba(0, 0, 0, 0.25),
+    0 22px 34px -14px rgba(0, 0, 0, 0.75),
+    0 6px 12px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 0 40px rgba(0, 0, 0, 0.25);
+}
+.qc-hardcover .qc-spine {
+  width: 9%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.12) 55%, rgba(0, 0, 0, 0.25) 85%, rgba(255, 255, 255, 0.08));
+}
+.qc-paperback .qc-board {
+  border-radius: 1px 4px 4px 1px;
+}
+.qc-paperback .qc-spine {
+  width: 5%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.1) 60%, rgba(0, 0, 0, 0.18));
+}
+.qc-paper .qc-board {
+  border-radius: 1px;
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.6),
+    0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.group:hover .qc-board {
+  transform: rotateY(-8deg);
+  box-shadow:
+    8px 0 0 -2px #eee8da,
+    0 28px 40px -14px rgba(0, 0, 0, 0.8),
+    0 8px 16px rgba(0, 0, 0, 0.4);
+}
+.group:hover .qc-paper .qc-board {
+  transform: translateY(-3px);
+}
+
+.qc-tex-linen {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+.qc-tex-leather {
+  background-image:
+    radial-gradient(120% 80% at 30% 15%, rgba(255, 255, 255, 0.14), transparent 55%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='l'><feTurbulence type='turbulence' baseFrequency='.18' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23l)'/></svg>");
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+.qc-tex-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0.8;
+}
+.qc-tex-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.6px);
+  background-size: 9px 9px;
+}
+
+/* ─── Manuscript: writing surface ────────────────────────────────────────── */
+
+.manuscript-prose {
+  font-size: 1.06rem;
+  line-height: 1.85;
+}
+.manuscript-prose h1 {
+  font-size: 1.5em;
+}
+.manuscript-prose h2 {
+  border-bottom: none;
+  font-size: 1.22em;
+}
+.manuscript-prose p[data-audio],
+.manuscript-prose h1[data-audio],
+.manuscript-prose h2[data-audio],
+.manuscript-prose h3[data-audio] {
+  position: relative;
+}
+.manuscript-prose p[data-audio]::before,
+.manuscript-prose h1[data-audio]::before,
+.manuscript-prose h2[data-audio]::before,
+.manuscript-prose h3[data-audio]::before {
+  content: "♪";
+  position: absolute;
+  left: -1.7em;
+  top: 0.05em;
+  font-size: 0.85em;
+  color: var(--tl-accent);
+  opacity: 0.85;
+}
+.manuscript-prose .tl-fx {
+  border-radius: 3px;
+  box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--tl-accent) 45%, transparent);
+}
+.manuscript-prose .tl-fx-shake,
+.manuscript-prose .tl-fx-wave {
+  display: inline;
+  animation: none;
+}
+.manuscript-prose .tl-spoiler {
+  background: color-mix(in oklab, #f59e0b 22%, transparent);
+}
+.manuscript-prose .collaboration-carets__selection {
+  background: color-mix(in oklab, var(--tl-accent) 22%, transparent);
+}
+.manuscript-note-flash {
+  background: color-mix(in oklab, #facc15 40%, transparent);
+  border-radius: 3px;
+  transition: background 1.2s ease;
+}
+
+/* "Page" mode: a paper sheet with document borders */
+.manuscript-page {
+  --tl-text: #27221c;
+  --tl-muted: rgba(39, 34, 28, 0.66);
+  --tl-border: rgba(0, 0, 0, 0.12);
+  --tl-accent: #7c5a3a;
+  background: #fbf8f1;
+  color: #27221c;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.7),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+.manuscript-page .tl-mention {
+  background: rgba(124, 90, 58, 0.14);
+}
+
+/* Suggestion popup */
+.manuscript-suggest {
+  z-index: 60;
+}
+
+/* ─── Manuscript: reader ─────────────────────────────────────────────────── */
+
+.qr-root {
+  --qr-bg: #14110f;
+  --qr-fg: #ece5d8;
+  --qr-muted: rgba(236, 229, 216, 0.66);
+  --qr-accent: #d8b67a;
+  --qr-rule: rgba(236, 229, 216, 0.14);
+  background: var(--qr-bg);
+  color: var(--qr-fg);
+  --tl-accent: var(--qr-accent);
+  --tl-text: var(--qr-fg);
+  --tl-muted: var(--qr-muted);
+  --tl-border: var(--qr-rule);
+}
+.qr-root.qr-light {
+  --qr-bg: #f6f0e4;
+  --qr-fg: #2a231b;
+  --qr-muted: rgba(42, 35, 27, 0.7);
+  --qr-accent: #8a5a2b;
+  --qr-rule: rgba(42, 35, 27, 0.16);
+}
+.qr-prose {
+  font-size: 1.14em;
+  line-height: 1.8;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.qr-prose p {
+  margin: 0;
+  text-indent: 1.5em;
+}
+.qr-prose > p:first-child,
+.qr-prose h2 + p,
+.qr-prose h3 + p,
+.qr-prose h4 + p,
+.qr-prose hr + p,
+.qr-prose blockquote + p,
+.qr-prose figure + p {
+  text-indent: 0;
+}
+.qr-prose > p:first-child::first-letter {
+  float: left;
+  font-size: 3.3em;
+  line-height: 0.82;
+  padding: 0.06em 0.09em 0 0;
+  color: var(--qr-accent);
+  font-family: var(--qr-heading, inherit);
+}
+.qr-prose h2,
+.qr-prose h3,
+.qr-prose h4 {
+  font-family: var(--qr-heading, inherit);
+  margin: 1.8em 0 0.6em;
+  line-height: 1.3;
+  break-after: avoid;
+}
+.qr-prose h2 {
+  font-size: 1.35em;
+}
+.qr-prose h3 {
+  font-size: 1.15em;
+}
+.qr-prose h4 {
+  font-size: 1em;
+  font-style: italic;
+}
+.qr-prose blockquote {
+  margin: 1.1em 1.6em;
+  font-style: italic;
+  color: var(--qr-muted);
+}
+.qr-prose figure {
+  margin: 1.4em 0;
+  text-align: center;
+  break-inside: avoid;
+}
+.qr-prose figcaption {
+  font-size: 0.85em;
+  color: var(--qr-muted);
+  margin-top: 0.4em;
+}
+.qr-prose .qr-quote figcaption {
+  text-align: right;
+}
+.qr-prose img {
+  max-width: 100%;
+  border-radius: 6px;
+  margin: 0 auto;
+}
+.qr-prose hr {
+  border: none;
+  text-align: center;
+  margin: 1.6em 0;
+  color: var(--qr-muted);
+}
+.qr-prose hr::after {
+  content: "⁂";
+  font-size: 1.1em;
+}
+.qr-prose ul,
+.qr-prose ol {
+  padding-left: 1.6em;
+  margin: 0.8em 0;
+}
+.qr-prose ul {
+  list-style: disc;
+}
+.qr-prose ol {
+  list-style: decimal;
+}
+.qr-prose a {
+  color: var(--qr-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Chats embedded in a chapter keep the look of the app they imitate (see features/tools/chat/ChatView). */
+.qr-prose .qr-chat {
+  margin: 2em 0;
+  text-indent: 0;
+  line-height: 1.35;
+  hyphens: manual;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  break-inside: avoid;
+}
+.qr-prose .qr-chat p {
+  text-indent: 0;
+}
+.qr-prose .qr-chat img {
+  margin: 0;
+  border-radius: inherit;
+}
+.qr-prose .qr-chat a {
+  color: inherit;
+  text-decoration: none;
+}
+.qr-prose mark {
+  background: color-mix(in oklab, #facc15 35%, transparent);
+  color: inherit;
+}
+.qr-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  margin: 1em 0;
+}
+.qr-prose .qr-table {
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.qr-prose table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.qr-prose td,
+.qr-prose th {
+  border: 1px solid var(--qr-rule);
+  padding: 0.3em 0.6em;
+  text-indent: 0;
+}
+.qr-mention {
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-bottom: 1px dotted color-mix(in oklab, var(--qr-accent) 70%, transparent);
+  color: inherit;
+}
+a.qr-mention:hover {
+  color: var(--qr-accent);
+}
+.qr-has-audio {
+  position: relative;
+}
+.qr-audio-btn {
+  position: absolute;
+  left: -2.4em;
+  top: 0.25em;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--qr-accent);
+  background: color-mix(in oklab, var(--qr-accent) 14%, transparent);
+  text-indent: 0;
+  transition: background 0.15s;
+}
+.qr-audio-btn:hover {
+  background: color-mix(in oklab, var(--qr-accent) 28%, transparent);
+}
+@media (max-width: 720px) {
+  .qr-audio-btn {
+    position: static;
+    margin-right: 0.4em;
+    vertical-align: middle;
+  }
+}
+.qr-fx-wave,
+.qr-fx-shake {
+  display: inline;
+}
+.qr-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: qr-blink 0.9s steps(1) infinite;
+}
+@keyframes qr-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Paged reading: CSS columns that slide horizontally */
+.qr-paged-viewport {
+  overflow: hidden;
+  position: relative;
+}
+.qr-paged-track {
+  height: 100%;
+  column-fill: auto;
+  transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.qr-paged-track .qr-prose > p:first-child::first-letter {
+  font-size: 3em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-root .tl-fx-shake,
+  .qr-root .tl-fx-wave,
+  .qr-paged-track {
+    animation: none !important;
+    transition: none !important;
+  }
+}
